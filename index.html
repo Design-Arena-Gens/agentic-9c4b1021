@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent CLI - Terminal-first Task Manager</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Courier New', monospace;
+      background: #0d1117;
+      color: #c9d1d9;
+      line-height: 1.6;
+      padding: 2rem;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 3rem;
+      border-bottom: 2px solid #30363d;
+      padding-bottom: 1rem;
+    }
+
+    h1 {
+      color: #58a6ff;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .tagline {
+      color: #8b949e;
+      font-size: 1.1rem;
+    }
+
+    h2 {
+      color: #58a6ff;
+      margin: 2rem 0 1rem;
+      font-size: 1.5rem;
+    }
+
+    .terminal {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+
+    .terminal pre {
+      color: #c9d1d9;
+      font-size: 0.95rem;
+    }
+
+    .command {
+      color: #79c0ff;
+    }
+
+    .output {
+      color: #7ee787;
+    }
+
+    .comment {
+      color: #8b949e;
+    }
+
+    ul {
+      list-style: none;
+      margin: 1rem 0;
+    }
+
+    li {
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    li:before {
+      content: "▸";
+      position: absolute;
+      left: 0;
+      color: #58a6ff;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+
+    .feature-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+
+    .feature-card h3 {
+      color: #58a6ff;
+      margin-bottom: 0.5rem;
+    }
+
+    .download-section {
+      background: #161b22;
+      border: 2px solid #58a6ff;
+      border-radius: 6px;
+      padding: 2rem;
+      margin: 2rem 0;
+      text-align: center;
+    }
+
+    .download-btn {
+      display: inline-block;
+      background: #238636;
+      color: white;
+      padding: 0.75rem 2rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 1rem 0.5rem;
+      transition: background 0.3s;
+    }
+
+    .download-btn:hover {
+      background: #2ea043;
+    }
+
+    .install-steps {
+      background: #161b22;
+      border-left: 4px solid #58a6ff;
+      padding: 1rem 1.5rem;
+      margin: 1rem 0;
+    }
+
+    code {
+      background: #161b22;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      color: #79c0ff;
+    }
+
+    .prompt {
+      color: #7ee787;
+    }
+
+    .error {
+      color: #f85149;
+    }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid #30363d;
+      text-align: center;
+      color: #8b949e;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Agent CLI</h1>
+      <p class="tagline">Terminal-first task manager for everyday productivity</p>
+    </header>
+
+    <section class="download-section">
+      <h2>Get Started</h2>
+      <p style="margin: 1rem 0;">Fast, minimal, offline-first task management in your terminal</p>
+      <a href="#installation" class="download-btn">Install Now</a>
+    </section>
+
+    <section>
+      <h2>Features</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>⚡ Fast & Minimal</h3>
+          <p>Lightweight CLI with minimal keystrokes. No bloat, just tasks.</p>
+        </div>
+        <div class="feature-card">
+          <h3>📦 Offline First</h3>
+          <p>All data stored locally in JSON. No cloud required, your data stays yours.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🎯 Smart Parsing</h3>
+          <p>Natural language dates: "tomorrow", "next Friday", "+3d"</p>
+        </div>
+        <div class="feature-card">
+          <h3>🔍 Powerful Search</h3>
+          <p>Search by title, tags, or priority. Filter exactly what you need.</p>
+        </div>
+        <div class="feature-card">
+          <h3>📊 Multiple Formats</h3>
+          <p>Export to JSON, CSV, or Markdown. Import from anywhere.</p>
+        </div>
+        <div class="feature-card">
+          <h3>🛡️ Safe Defaults</h3>
+          <p>Confirmations for destructive actions. Audit log for all changes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Quick Examples</h2>
+
+      <div class="terminal">
+        <pre><span class="comment"># Add a simple task</span>
+<span class="prompt">$</span> <span class="command">agent add "Buy groceries"</span>
+<span class="output">✓ Task added: [1] Buy groceries</span>
+
+<span class="comment"># Add task with details</span>
+<span class="prompt">$</span> <span class="command">agent add "Finish slides" --due 2026-02-01 --priority high --tags work,meeting</span>
+<span class="output">✓ Task added: [2] Finish slides — due 2026-02-01</span>
+
+<span class="comment"># View today's tasks</span>
+<span class="prompt">$</span> <span class="command">agent today</span>
+<span class="output">
+Morning (High Priority):
+ID │ Title          │ Due        │ Pri │ Tags         │ Status
+─────────────────────────────────────────────────────────────
+2  │ Finish slides  │ 2026-01-17 │ HIG │ work,meeting │ ○
+</span>
+
+<span class="comment"># Mark task complete</span>
+<span class="prompt">$</span> <span class="command">agent done 1</span>
+<span class="output">✓ Completed: [1] Buy groceries</span>
+
+<span class="comment"># Snooze a task</span>
+<span class="prompt">$</span> <span class="command">agent snooze 2 +3d</span>
+<span class="output">✓ Snoozed: [2] Finish slides — new due: 2026-01-20</span>
+
+<span class="comment"># Export to JSON</span>
+<span class="prompt">$</span> <span class="command">agent export --format json > tasks.json</span></pre>
+      </div>
+    </section>
+
+    <section id="installation">
+      <h2>Installation</h2>
+
+      <div class="install-steps">
+        <h3>Method 1: Clone & Install</h3>
+        <div class="terminal">
+          <pre><span class="prompt">$</span> <span class="command">git clone https://github.com/yourusername/agent-cli.git</span>
+<span class="prompt">$</span> <span class="command">cd agent-cli</span>
+<span class="prompt">$</span> <span class="command">npm install</span>
+<span class="prompt">$</span> <span class="command">chmod +x cli.js</span>
+<span class="prompt">$</span> <span class="command">./cli.js --first-run</span></pre>
+        </div>
+      </div>
+
+      <div class="install-steps">
+        <h3>Method 2: Global Install</h3>
+        <div class="terminal">
+          <pre><span class="prompt">$</span> <span class="command">npm install -g agent-cli</span>
+<span class="prompt">$</span> <span class="command">agent --first-run</span></pre>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Available Commands</h2>
+
+      <ul>
+        <li><code>agent add &lt;title&gt;</code> - Add new task</li>
+        <li><code>agent list</code> - List all active tasks</li>
+        <li><code>agent view &lt;id&gt;</code> - View task details</li>
+        <li><code>agent done &lt;id&gt;</code> - Mark task completed</li>
+        <li><code>agent snooze &lt;id&gt; &lt;duration&gt;</code> - Snooze task (+3d, +1w, etc.)</li>
+        <li><code>agent edit &lt;id&gt;</code> - Edit task properties</li>
+        <li><code>agent search &lt;query&gt;</code> - Search tasks by keyword</li>
+        <li><code>agent today</code> - Show today's tasks grouped by priority</li>
+        <li><code>agent export</code> - Export tasks (--format json|csv|md)</li>
+        <li><code>agent import &lt;file&gt;</code> - Import tasks from JSON</li>
+        <li><code>agent config</code> - View/set configuration</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Interactive Mode</h2>
+
+      <div class="terminal">
+        <pre><span class="prompt">$</span> <span class="command">agent</span>
+Agent CLI - Interactive mode (type ":quit" to exit, ":help" for commands)
+
+<span class="prompt">agent&gt;</span> add "Test interactive mode"
+<span class="output">✓ Task added: [3] Test interactive mode</span>
+
+<span class="prompt">agent&gt;</span> list
+<span class="output">ID │ Title                 │ Due │ Pri │ Tags │ Status
+───────────────────────────────────────────────────
+3  │ Test interactive mode │ —   │ MED │ —    │ ○</span>
+
+<span class="prompt">agent&gt;</span> :quit
+Goodbye!</pre>
+      </div>
+    </section>
+
+    <section>
+      <h2>Storage & Privacy</h2>
+
+      <p>All data stored locally at:</p>
+      <ul>
+        <li><code>~/.agent/data.json</code> - Human-editable task database</li>
+        <li><code>~/.agent/audit.log</code> - Audit log of all actions</li>
+      </ul>
+
+      <p style="margin-top: 1rem;">No cloud sync, no tracking, no external dependencies. Your data stays on your machine.</p>
+    </section>
+
+    <section>
+      <h2>Exit Codes</h2>
+
+      <ul>
+        <li><code>0</code> - Success</li>
+        <li><code>1</code> - General error (task not found, operation failed)</li>
+        <li><code>2</code> - Invalid arguments (bad date format, missing parameters)</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Built with ❤️ for terminal productivity enthusiasts</p>
+      <p style="margin-top: 0.5rem;">MIT License • Open Source</p>
+    </footer>
+  </div>
+</body>
+</html>
